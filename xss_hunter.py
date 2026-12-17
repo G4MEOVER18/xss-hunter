@@ -22,7 +22,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
-from datetime import datetime
+from datetime import datetime, timezone
 
 # ─────────────────────────────────────────────
 #  ANSI COLOR CODES
@@ -1077,7 +1077,7 @@ def export_json(findings, path):
     report = {
         "tool": "XSS Hunter v1.0",
         "author": "G4MEOVER18 (Yanis)",
-        "timestamp": datetime.utcnow().isoformat() + "Z",
+        "timestamp": datetime.now(timezone.utc).replace(tzinfo=None).isoformat() + "Z",
         "total": len(findings),
         "findings": findings,
     }
