@@ -487,8 +487,6 @@ def parse_forms(url, body, verbosity=0):
         r'<select[^>]*name=["\']([^"\']*)["\'][^>]*>', re.IGNORECASE
     )
 
-    base_parsed = urllib.parse.urlparse(url)
-
     for form_match in form_pattern.finditer(body):
         form_html = form_match.group(0)
         form_body = form_match.group(1)
@@ -550,8 +548,12 @@ def check_dom_sinks(body, url, verbosity=0):
     script_blocks = re.findall(
         r"<script[^>]*>(.*?)</script>", body, re.IGNORECASE | re.DOTALL
     )
-    inline_handlers = re.findall(r'on\w+=["\'][^"\']*["\']', body, re.IGNORECASE)
-    all_js = "\n".join(script_blocks)
+    # Code in Event-Handlern (onclick="eval(location.hash)") gehoert mit in
+    # die Sink-Suche - vorher wurde er gefunden, aber nie ausgewertet.
+    inline_handlers = re.findall(
+        r'\bon\w+\s*=\s*["\']([^"\']*)["\']', body, re.IGNORECASE
+    )
+    all_js = "\n".join(script_blocks + inline_handlers)
 
     for sink_re in DOM_SINKS:
         matches = re.findall(sink_re, all_js, re.IGNORECASE)
@@ -1020,13 +1022,6 @@ def print_summary(findings, elapsed):
     ]
     dom_sinks = [f for f in findings if f["type"] == "DOM_SINK"]
     waf_info = [f for f in findings if f["type"] == "WAF_DETECTED"]
-    other_info = [
-        f
-        for f in findings
-        if f.get("severity") == "INFO"
-        and "XSS" not in f["type"]
-        and f["type"] != "WAF_DETECTED"
-    ]
 
     cprint("\n" + "═" * 60, Color.CYAN)
     cprint("  SCAN SUMMARY", Color.CYAN, bold=True)
