@@ -1,5 +1,7 @@
 # XSS Hunter
 
+> ***Trust Nothing That Executes.***
+
 [![CI](https://github.com/G4MEOVER18/xss-hunter/actions/workflows/python-lint.yml/badge.svg)](https://github.com/G4MEOVER18/xss-hunter/actions/workflows/python-lint.yml)
 
 **Advanced Cross-Site Scripting Detection Tool**  
@@ -14,6 +16,8 @@ von G4MEOVER18 (Yanis)
 ---
 
 ## Features
+
+> *The Script Beneath the Surface.*
 
 | Feature | Beschreibung |
 |---|---|
@@ -209,3 +213,7 @@ Bitcoin: `39vZWmnUwDReQ15BwqQXzyqVQ6U8LardEf`
 ## Preview
 
 ![CLI Preview](docs/screenshots/preview.png)
+
+---
+
+<p align="center"><em>Every Input Has Consequences.</em></p>
